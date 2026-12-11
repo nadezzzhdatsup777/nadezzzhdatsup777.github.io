@@ -1,0 +1,2118 @@
+@font-face {
+    font-family: 'SchuelerSuperXP';
+    src: url('../fonts/SchuelerSuperXP-Regular_0.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+.navbar input[type="checkbox"],
+.navbar label {
+    display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url(../img/==.jpg);
+  background-size: 100% auto; 
+  background-repeat: repeat-y; 
+  background-position: top center;
+  font-family: 'SchuelerSuperXP', sans-serif;
+}
+
+#glav-href, 
+#catalog {
+    scroll-margin-top: 365px; /* Подберите это число, если шапка перекрывает блок */
+}
+
+#master-class, #reviews{
+    scroll-margin-top: 270px;
+}
+
+
+
+
+/*Шапка*/
+
+.head {  
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900; 
+  width: 100%;
+  padding: 0;
+  background-color: rgb(0, 0, 0);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 40px 0 0;
+  margin-bottom: 0;
+}
+
+.header img {
+  width: auto;
+  height: 170px;
+  display: block;
+  object-fit: contain;
+}
+
+.info {
+  width: 350px;
+  margin-left: 20px;
+  margin-bottom: 35px;
+}
+
+.info a {
+    color: inherit;
+    text-decoration: none;
+}
+.header > .info:last-child {
+  text-align: right;
+  margin-left: auto;
+}
+
+.info h1, .info h2 {
+  font-weight: 700;
+  font-size: 28px;
+  color: rgb(229, 189, 146);
+  margin: 0 0 6px 0;
+  white-space: nowrap;
+}
+
+.info p {
+  font-size: 20px;
+  color: rgb(239, 208, 173);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* Меню навигации */
+
+.navbar {
+  border-top: 2px solid #241e1c;
+  border-bottom: 2px solid #241e1c;
+  background-color: rgb(248, 231, 206);
+  padding: 12px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-link {
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: 22px;
+  color: #221818;
+  padding: 4px 20px;
+  flex: 1;
+  text-align: center;
+  border-right: 1.5px solid rgba(0, 0, 0, 0.15);
+  transition: color 0.3s ease;
+}
+
+.nav-link:last-child {
+  border-right: none;
+}
+
+.nav-link span {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link span::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background-color: #4a1717;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #4a1717;
+}
+
+.nav-link:hover span::after {
+  width: 100%;
+  left: 0;
+}
+
+.mobile-menu-extras .btn-user {
+    display: none;
+}
+
+#state-user:checked ~ .head .mobile-menu-extras .btn-guest {
+    display: none;
+}
+
+#state-user:checked ~ .head .mobile-menu-extras .btn-user {
+    display: inline-block;
+}
+
+
+
+/*Главная*/
+
+.glavn {
+  position: relative;
+  max-width: 1000px;
+  height: 250px; 
+  margin: 280px auto 60px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #241e1c;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.glavn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.glavn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.glavn p {
+  position: relative;
+  z-index: 2;
+  font-size: 52px;
+  font-weight: 700;
+  color: rgb(248, 231, 206);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  margin: 0;
+  padding: 0 30px;
+}
+
+/* Прячем управляющие чекбоксы */
+.hidden-trigger {
+    display: none;
+}
+
+/* Кнопка регистрации в шапке */
+.auth-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    margin-bottom: 8px;
+    background-color: rgb(229, 189, 146);
+    color: #000000 !important;
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid rgb(229, 189, 146);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: #4a1717;
+    color: rgb(248, 231, 206) !important;
+}
+
+/* Открываем окно только когда активна радиокнопка #state-modal */
+#state-modal:checked ~ .auth-modal-overlay {
+    display: flex;
+}
+
+/* По умолчанию показываем кнопку для гостя */
+.btn-user {
+    display: none;
+}
+
+/* Когда активна радиокнопка #state-user — скрываем гостя и показываем профиль */
+#state-user:checked ~ .head .btn-guest {
+    display: none !important;
+}
+
+#state-user:checked ~ .head .btn-user {
+    display: inline-block !important;
+}
+
+
+/* Модальное окно регистрации (отдельный класс, не конфликтует с мастер-классами) */
+.auth-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Открываем окно, когда нажат чекбокс #toggle-auth-modal */
+#toggle-auth-modal:checked ~ .auth-modal-overlay {
+    display: flex;
+}
+
+.modal-window {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background-color: rgb(248, 231, 206);
+    border: 2px solid #241e1c;
+    border-radius: 18px;
+    padding: 35px 30px;
+    box-sizing: border-box;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 32px;
+    color: #241e1c;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #4a1717;
+}
+
+/* Вкладки Вход / Регистрация */
+.modal-window input[type="radio"] {
+    display: none;
+}
+
+.auth-tabs {
+    display: flex;
+    border-bottom: 2px solid rgba(36, 30, 28, 0.2);
+    margin-bottom: 24px;
+}
+
+.tab-label {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #5a4640;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s ease;
+}
+
+#tab-login:checked ~ .auth-tabs label[for="tab-login"],
+#tab-register:checked ~ .auth-tabs label[for="tab-register"] {
+    color: #4a1717;
+    border-bottom-color: #4a1717;
+}
+
+/* Поля форм */
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#tab-login:checked ~ .form-login,
+#tab-register:checked ~ .form-register {
+    display: flex;
+}
+
+.auth-form h3 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #241e1c;
+    text-align: center;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: inherit;
+    font-size: 19px;
+    color: #241e1c;
+    background-color: #fdf6ea;
+    border: 1.5px solid #241e1c;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.btn-auth-submit {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    margin-top: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 700;
+    color: rgb(248, 231, 206);
+    background-color: #4a1717;
+    border: none; /* Убираем стандартную рамку кнопки браузера */
+    border-radius: 10px;
+    cursor: pointer; /* Делаем обычный курсор-руку */
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-auth-submit:hover {
+    background-color: #241e1c;
+}
+
+/* 3. Эффект при наведении (работает только когда кнопка активна) */
+.auth-form:valid .btn-auth-submit:hover {
+    background-color: #241e1c;
+}  background-color: #241e1c;
+}
+
+/* Открываем окно только когда выбрана радиокнопка #state-modal */
+#state-modal:checked ~ .auth-modal-overlay {
+    display: flex;
+}
+
+/* По умолчанию кнопка профиля скрыта */
+.btn-user {
+    display: none;
+}
+
+/* Когда выбрана радиокнопка #state-user — прячем «Вход / Регистрация» и показываем профиль */
+#state-user:checked ~ .head .btn-guest {
+    display: none !important;
+}
+
+#state-user:checked ~ .head .btn-user {
+    display: inline-block !important;
+}
+
+
+
+/*Почему именно мы*/
+
+.preim {
+  max-width: 1000px;
+  margin: 70px auto 70px auto; 
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.preim h2 {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: #241e1c;
+  margin: 0 auto 30px auto; 
+  max-width: 500px;
+  border-bottom: 2px solid #4a1717;
+}
+
+.advantages-list {
+  list-style: none;
+  margin: 0;
+  padding: 40px 50px;
+  background-color: rgba(248, 231, 206, 0.92);
+  border: 2px solid #241e1c;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(36, 30, 28, 0.15);
+}
+
+.advantages-list li {
+    position: relative;
+    padding-left: 36px;
+    margin-bottom: 22px;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #221818;
+}
+
+.advantages-list li:last-child {
+    margin-bottom: 0;
+}
+
+.advantages-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 22px;
+    color: #4a1717;
+}
+
+.adv-title {
+    font-weight: 700;
+    color: #4a1717;
+}
+
+
+
+
+/* Каталог товаров */
+
+.catalog {
+    max-width: 1200px;
+    margin: 110px auto 80px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.catalog h2 {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    color: #241e1c;
+    margin: 0 auto 50px auto;
+    padding-bottom: 12px;
+    max-width: 550px;
+    border-bottom: 2px solid #4a1717;
+}
+
+.catalog-category {
+    background-color: rgba(248, 231, 206, 0.72);
+    border: 2px solid #241e1c;
+    border-radius: 20px;
+    padding: 30px 35px 38px 35px;
+    margin-bottom: 45px;
+    box-shadow: 0 10px 25px rgba(36, 30, 28, 0.14);
+}
+
+.catalog-category:last-child {
+    margin-bottom: 0;
+}
+
+.category-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4a1717;
+    margin: 0 0 26px 0;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(74, 23, 23, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-title::before {
+    content: "✦";
+    font-size: 24px;
+    color: #4a1717;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.product-card {
+    background-color: #fdf6ea;
+    border: 1.5px solid #241e1c;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(36, 30, 28, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(36, 30, 28, 0.18);
+}
+
+.product-img {
+    width: 100%;
+    height: 200px;
+    background-color: #ffffff;
+    border: 1px solid rgba(36, 30, 28, 0.2);
+    border-radius: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.product-card h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #241e1c;
+    margin: 0 0 6px 0;
+}
+
+.product-short {
+    font-size: 17px;
+    color: #5a4640;
+    margin: 0 0 16px 0;
+}
+
+/* Кнопка «Подробнее» */
+.btn-more {
+    list-style: none;
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+    padding: 9px 18px;
+    box-sizing: border-box;
+    background-color: #241e1c;
+    color: rgb(248, 231, 206);
+    font-size: 19px;
+    border-radius: 9px;
+    border: 1.5px solid #241e1c;
+    transition: background-color 0.3s ease;
+}
+
+.btn-more::-webkit-details-marker {
+    display: none;
+}
+
+.btn-more::after {
+    content: " ▾";
+}
+
+details[open] .btn-more::after {
+    content: " ▴";
+}
+
+.btn-more:hover {
+    background-color: #4a1717;
+    border-color: #4a1717;
+}
+
+/* Раскрытое описание */
+.details-content {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px dashed rgba(36, 30, 28, 0.3);
+    text-align: left;
+}
+
+.product-desc {
+    font-size: 17px;
+    line-height: 1.4;
+    color: #221818;
+    margin: 0 0 12px 0;
+}
+
+.product-status {
+    font-size: 17px;
+    color: #2d5a27;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.product-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #4a1717;
+    margin-bottom: 12px;
+}
+
+.btn-buy {
+    text-decoration: none;
+    width: 100%;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    color: rgb(248, 231, 206);
+    background-color: #4a1717;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-buy:hover {
+    background-color: #6b2222;
+}
+
+
+/* Модальное окно заказа */
+.order-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.order-modal-overlay:target {
+    display: flex;
+}
+
+.modal-close, .btn-order-submit {
+    text-decoration: none;
+}
+
+#toggle-order:checked ~ .order-modal-overlay {
+    display: flex;
+}
+
+.cart-window {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background-color: rgb(248, 231, 206);
+    border: 2px solid #241e1c;
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-sizing: border-box;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cart-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #241e1c;
+    text-align: center;
+    margin: 0 0 16px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4a1717;
+}
+
+.order-subtitle {
+    font-size: 18px;
+    line-height: 1.45;
+    color: #221818;
+    text-align: center;
+    margin: 0 0 20px 0;
+}
+
+/* Доработка формы заказа под стиль мастер-классов */
+.order-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-form .form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-form .form-group label {
+    font-size: 17px;
+    color: #50312c;
+    margin-bottom: 6px;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Стили для полей внутри формы заказа */
+.order-form input[type="text"],
+.order-form input[type="tel"],
+.order-form select {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 18px;
+    color: #241e1c;
+    background-color: #fdf6ea;
+    border: 1.5px solid #241e1c;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.order-form input[type="text"]:focus,
+.order-form input[type="tel"]:focus,
+.order-form select:focus {
+    border-color: #4a1717;
+}
+
+/* Стили для чекбокса */
+.order-form .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 15px;
+    color: #3d231e;
+    font-weight: normal;
+    cursor: pointer;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.order-form .checkbox-label input[type="checkbox"] {
+    margin-top: 3px;
+    width: auto;
+    cursor: pointer;
+    accent-color: #4a1717; /* Окрашивает галочку в фирменный цвет */
+}
+
+.order-form .must {
+    font-size: 14px;
+    color: #3d231e;
+    margin-bottom: 15px;
+}
+
+.order-form .must p {
+    margin: 0;
+}
+
+/* Кнопка отправки */
+.btn-order-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    background-color: #4a1717;
+    color: rgb(248, 231, 206);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-order-submit:hover {
+    background-color: #241e1c;
+}
+
+.order-select {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 18px;
+    color: #241e1c;
+    background-color: #fdf6ea;
+    border: 1.5px solid #241e1c;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+    cursor: pointer;
+}
+
+.order-select:focus {
+    border-color: #4a1717;
+}
+
+.order-select optgroup {
+    font-weight: 700;
+    color: #4a1717;
+    background-color: rgb(248, 231, 206);
+}
+
+.order-select option {
+    color: #241e1c;
+    background-color: #fdf6ea;
+}
+
+
+/* Переключение на экран «Заказ принят» */
+.cart-step-2 {
+    display: none;
+}
+
+#order-done:checked ~ .cart-step-1 {
+    display: none;
+}
+
+#order-done:checked ~ .cart-step-2 {
+    display: block;
+}
+
+
+
+/* Мастер-классы */
+
+.master-class {
+    max-width: 1200px;
+    margin: 110px auto 80px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.mc-header {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 45px auto;
+}
+
+.mc-header h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #241e1c;
+    margin: 0 0 16px 0;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #4a1717;
+}
+
+.mc-header p {
+    font-size: 22px;
+    line-height: 1.45;
+    color: #221818;
+    margin: 0;
+}
+
+.mc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+.mc-card {
+    background-color: rgba(248, 231, 206, 0.92);
+    border: 2px solid #241e1c;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 10px 25px rgba(36, 30, 28, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mc-card h4 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a1717;
+    margin: 0 0 20px 0;
+}
+
+.mc-slider {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #241e1c;
+    background-color: #dfd5c4;
+    margin-bottom: 22px;
+}
+
+.mc-slider-box {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+.mc-page {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    scroll-margin-top: 360px;
+}
+
+.mc-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Нижняя часть карточки: цена и кнопка */
+.mc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1.5px dashed rgba(36, 30, 28, 0.3);
+}
+
+.mc-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #241e1c;
+}
+
+.btn-enroll {
+    display: inline-block;
+    padding: 11px 28px;
+    background-color: #4a1717;
+    color: rgb(248, 231, 206);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-enroll:hover {
+    background-color: #241e1c;
+}
+
+
+/* Форма для онлайн записи */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.booking-modal-box {
+  background-color: #efe2cb;
+  width: 100%;
+  max-width: 500px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+}
+
+.modal-overlay:target .booking-modal-box {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 32px;
+  color: #7f8c8d;
+  text-decoration: none;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  color: #c0392b;
+}
+
+.booking-title {
+  font-size: 26px;
+  color: #3d201e;
+  text-align: center;
+  margin: 0 0 25px 0;
+}
+
+.must {
+  font-size: 15px;
+  color: #3d231e;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 18px;
+  color: #50312c;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-group input {
+  padding: 12px 15px;
+  font-size: 18px;
+  font-family: inherit;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #501111;
+}
+
+.form-group select.mc-select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 18px;
+    font-family: inherit;
+    color: #3d201e;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.form-group select.mc-select:focus {
+    border-color: #501111;
+}
+
+
+.form-box {
+  display: block;
+}
+
+#thanks-trigger:checked ~ .form-box {
+  display: none !important;
+}
+
+#thanks-trigger:checked ~ .thanks-box {
+  display: block !important;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background-color: #4c1515;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background-color: #7a1515;
+}
+
+.thanks-box {
+  display: none !important;
+}
+
+.thanks-icon {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(174, 39, 39, 0.1);
+  color: #741717;
+  font-size: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+.thanks-text {
+  font-size: 19px;
+  color: #573f3f;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.btn-close-ok {
+  display: block;
+  width: 150px;
+  padding: 10px 0;
+  background-color: #502c2c;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.btn-close-ok:hover {
+  background-color: #5e3434;
+}
+
+
+/* === Слайдер с отзывами (Лавка художника) === */
+
+.reviews-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.reviews-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #2c2929;
+}
+
+.reviews-slider-container {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.reviews-slider-box {
+    display: flex;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    border-radius: 14px;
+}
+
+.review-page {
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    box-sizing: border-box;
+    scroll-margin-top: 330px;
+}
+
+.review-card {
+    background-color: rgba(248, 231, 206, 0.639);
+    border: 2px solid #451e1e;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 30px 65px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.review-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.review-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #120909;
+    flex-shrink: 0;
+}
+
+.review-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.review-author {
+    font-size: 22px;
+    color: #371313;
+}
+
+.review-date {
+    font-size: 14px;
+    color: #777;
+}
+
+.review-text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: #1c0505;
+}
+
+/* Стрелки влево / вправо */
+.slider-arrows {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.slider-arrows a {
+    pointer-events: auto;
+    width: 38px;
+    height: 38px;
+    background-color: #4d1818;
+    color: #f3f5f3;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.2s, color 0.2s;
+}
+
+.slider-arrows a:hover {
+    background-color: #fff;
+    color: #4d1818;
+}
+
+/* Полоски навигации снизу */
+.slider-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.slider-nav a {
+    width: 36px;
+    height: 4px;
+    background-color: #5a2727;
+    opacity: 0.35;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+}
+
+.slider-nav a:hover {
+    opacity: 1;
+}
+
+
+/* === Блок «Мы на карте» === */
+
+#map {
+    scroll-margin-top: 240px;
+}
+
+.map-section {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.map-box {
+    background-color: rgba(248, 231, 206, 0.92);
+    border: 2px solid #241e1c;
+    border-radius: 18px;
+    padding: 35px 40px;
+    box-shadow: 0 10px 25px rgba(36, 30, 28, 0.15);
+}
+
+.map-section h2 {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 700;
+    color: #241e1c;
+    margin: 0 auto 20px auto;
+    padding-bottom: 10px;
+    max-width: 400px;
+    border-bottom: 2px solid #4a1717;
+}
+
+.map-address, .time-work {
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.5;
+    color: #000000;
+    margin: 0 0 25px 0;
+}
+
+.map-address strong {
+    color: #471313;
+}
+
+.map-wrapper {
+    width: 100%;
+    height: 380px;
+    border: 2px solid #241e1c;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+    background-color: #dfd5c4;
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.map-directions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.map-directions li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: #221818;
+}
+
+.map-directions li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: #4a1717;
+    font-size: 18px;
+}
+
+.map-directions strong {
+    color: #4a1717;
+}
+
+
+/* === Подвал сайта (Футер) === */
+
+#contacts {
+    scroll-margin-top: 240px;
+}
+
+.site-footer {
+    width: 100%;
+    margin-top: 80px;
+    background-color: #000000;
+    border-top: 3px solid rgb(229, 189, 146);
+    color: rgb(239, 208, 173);
+    box-sizing: border-box;
+}
+
+.footer-container {
+    max-width: 300px;
+    margin: 0 auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 240px;
+}
+
+.footer-col h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: rgb(229, 189, 146);
+    margin: 0 0 18px 0;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid rgba(229, 189, 146, 0.35);
+}
+
+.footer-col p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+}
+
+.footer-col strong {
+    color: rgb(229, 189, 146);
+}
+
+.footer-link {
+    color: rgb(248, 231, 206);
+    text-decoration: none;
+    border-bottom: 1.5px dashed rgba(229, 189, 146, 0.6);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(229, 189, 146, 0.2);
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: rgba(239, 208, 173, 0.7);
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* === Выравнивание высоты карточек и кнопок «Подробнее» === */
+.catalog-grid {
+    align-items: stretch; /* Карточки в ряду одинаковой высоты */
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card details {
+    margin-top: auto; /* Кнопка «Подробнее» всегда прижата к нижнему краю */
+}
+
+
+/* =================================================================
+   АДАПТИВНОСТЬ: ПЛАНШЕТЫ (до 768px)
+   ================================================================= */
+@media (max-width: 768px) {
+
+    /* Корректируем отступ при прокрутке к якорям под более высокую шапку */
+    #glav-href,
+    #catalog,
+    #master-class,
+    #reviews,
+    #map,
+    #contacts {
+        scroll-margin-top: 260px;
+    }
+
+    /* Шапка сайта */
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        padding: 12px 16px;
+        gap: 10px 20px;
+    }
+
+    .header img {
+        height: 100px;
+    }
+
+    .info {
+        width: auto;
+        margin: 0;
+        text-align: center;
+    }
+
+    .header > .info:last-child {
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .info h1, .info h2 {
+        font-size: 22px;
+        white-space: normal;
+    }
+
+    .info p {
+        font-size: 16px;
+    }
+
+    .auth-btn {
+        font-size: 18px;
+        padding: 6px 14px;
+    }
+
+    /* Бургер-меню навигации */
+    .navbar {
+        padding: 8px 16px;
+        position: relative;
+    }
+
+    .navbar label {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        color: #221818;
+        cursor: pointer;
+        text-align: center;
+        user-select: none;
+    }
+
+    .nav-container {
+        display: none;
+        flex-direction: column;
+        padding-top: 10px;
+        margin-top: 8px;
+        border-top: 1px solid rgba(36, 30, 28, 0.2);
+    }
+
+    .navbar input[type="checkbox"]:checked ~ .nav-container {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+        font-size: 20px;
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    /* Главный баннер */
+    .glavn {
+        margin: 270px 16px 45px 16px;
+        height: 210px;
+    }
+
+    .glavn p {
+        font-size: 36px;
+        padding: 0 20px;
+    }
+
+    /* Почему именно мы */
+    .preim {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .preim h2 {
+        font-size: 32px;
+    }
+
+    .advantages-list {
+        padding: 25px 28px;
+    }
+
+    .advantages-list li {
+        font-size: 19px;
+        padding-left: 28px;
+        margin-bottom: 16px;
+    }
+
+    /* Каталог: 2 колонки вместо 3 */
+    .catalog {
+        margin: 70px auto 50px auto;
+        padding: 0 16px;
+    }
+
+    .catalog h2 {
+        font-size: 34px;
+        margin-bottom: 35px;
+    }
+
+    .catalog-category {
+        padding: 22px 20px 28px 20px;
+        margin-bottom: 30px;
+    }
+
+    .category-title {
+        font-size: 26px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .product-img {
+        height: 170px;
+    }
+
+    .product-card h4 {
+        font-size: 20px;
+    }
+
+    /* Мастер-классы: 1 колонка */
+    .master-class {
+        margin: 70px auto 50px auto;
+        padding: 0 16px;
+    }
+
+    .mc-header h2 {
+        font-size: 30px;
+    }
+
+    .mc-header p {
+        font-size: 19px;
+    }
+
+    .mc-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .mc-slider {
+        height: 280px;
+    }
+
+    /* Отзывы */
+    .reviews-section {
+        padding: 0 16px;
+    }
+
+    .reviews-title {
+        font-size: 32px;
+    }
+
+    .review-card {
+        padding: 24px 48px;
+    }
+
+    .review-text {
+        font-size: 18px;
+    }
+
+    /* Мы на карте */
+    .map-section {
+        margin: 50px auto;
+        padding: 0 16px;
+    }
+
+    .map-box {
+        padding: 25px 22px;
+    }
+
+    .map-section h2 {
+        font-size: 32px;
+    }
+
+    .map-address, .time-work {
+        font-size: 21px;
+    }
+
+    .map-wrapper {
+        height: 300px;
+    }
+
+    .map-directions li {
+        font-size: 17px;
+    }
+
+    /* Футер */
+    .site-footer {
+        margin-top: 50px;
+    }
+
+    .footer-container {
+        max-width: 90%;
+        padding: 25px 16px 15px 16px;
+        text-align: center;
+    }
+}
+
+
+/* =================================================================
+   АДАПТИВНОСТЬ: СМАРТФОНЫ (до 380px)
+   ================================================================= */
+@media (max-width: 380px) {
+
+    #glav-href,
+    #catalog,
+    #master-class,
+    #reviews,
+    #map,
+    #contacts {
+        scroll-margin-top: 290px;
+    }
+
+    /* Компактная шапка */
+    .header {
+        flex-direction: column;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .header img {
+        height: 80px;
+    }
+
+    .info h1, .info h2 {
+        font-size: 19px;
+    }
+
+    .info p {
+        font-size: 14px;
+    }
+
+    .auth-btn {
+        font-size: 16px;
+        padding: 5px 12px;
+        margin-bottom: 4px;
+    }
+
+    .navbar label {
+        font-size: 19px;
+    }
+
+    .nav-link {
+        font-size: 18px;
+        padding: 8px 0;
+    }
+
+    /* Главный баннер */
+    .glavn {
+        margin: 315px 10px 35px 10px;
+        height: 160px;
+        border-radius: 12px;
+    }
+
+    .glavn p {
+        font-size: 26px;
+        padding: 0 12px;
+    }
+
+    /* Преимущества */
+    .preim {
+        margin: 35px auto;
+        padding: 0 10px;
+    }
+
+    .preim h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .advantages-list {
+        padding: 18px 16px;
+        border-radius: 12px;
+    }
+
+    .advantages-list li {
+        font-size: 16px;
+        padding-left: 22px;
+        margin-bottom: 14px;
+    }
+
+    .advantages-list li::before {
+        font-size: 16px;
+    }
+
+    /* Каталог: 1 колонка */
+    .catalog {
+        margin: 45px auto;
+        padding: 0 10px;
+    }
+
+    .catalog h2 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    .catalog-category {
+        padding: 16px 12px 20px 12px;
+        border-radius: 14px;
+        margin-bottom: 24px;
+    }
+
+    .category-title {
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .product-card {
+        padding: 14px;
+    }
+
+    .product-img {
+        height: 160px;
+    }
+
+    .product-card h4 {
+        font-size: 18px;
+    }
+
+    .product-short, .product-desc {
+        font-size: 15px;
+    }
+
+    .btn-more, .btn-buy {
+        font-size: 17px;
+        padding: 8px 12px;
+    }
+
+    .product-price {
+        font-size: 22px;
+    }
+
+    /* Мастер-классы */
+    .master-class {
+        margin: 45px auto;
+        padding: 0 10px;
+    }
+
+    .mc-header h2 {
+        font-size: 24px;
+    }
+
+    .mc-header p {
+        font-size: 16px;
+    }
+
+    .mc-card {
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+
+    .mc-card h4 {
+        font-size: 22px;
+        margin-bottom: 14px;
+    }
+
+    .mc-slider {
+        height: 210px;
+        margin-bottom: 16px;
+    }
+
+    .mc-footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .mc-price {
+        font-size: 23px;
+    }
+
+    .btn-enroll {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 18px;
+        padding: 10px 16px;
+    }
+
+    /* Отзывы */
+    .reviews-section {
+        margin: 35px auto;
+        padding: 0 10px;
+    }
+
+    .reviews-title {
+        font-size: 26px;
+    }
+
+    .review-card {
+        padding: 20px 38px;
+        min-height: auto;
+    }
+
+    .review-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .review-author {
+        font-size: 18px;
+    }
+
+    .review-text {
+        font-size: 15px;
+    }
+
+    .slider-arrows {
+        padding: 0 6px;
+    }
+
+    .slider-arrows a {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    /* Карта */
+    .map-section {
+        margin: 35px auto;
+        padding: 0 10px;
+    }
+
+    .map-box {
+        padding: 18px 14px;
+        border-radius: 14px;
+    }
+
+    .map-section h2 {
+        font-size: 26px;
+    }
+
+    .map-address, .time-work {
+        font-size: 17px;
+        margin-bottom: 16px;
+    }
+
+    .map-wrapper {
+        height: 230px;
+        margin-bottom: 18px;
+    }
+
+    .map-directions li {
+        font-size: 15px;
+        padding-left: 20px;
+    }
+
+    /* Модальные окна */
+    .modal-window,
+    .cart-window,
+    .booking-modal-box {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    .tab-label {
+        font-size: 19px;
+    }
+
+    .cart-title,
+    .booking-title {
+        font-size: 22px;
+    }
+
+    /* Футер */
+    .footer-col h3 {
+        font-size: 19px;
+    }
+
+    .footer-col p {
+        font-size: 15px;
+    }
+
+    .footer-bottom {
+        font-size: 13px;
+        padding: 14px 10px;
+    }
+}
+
+/* На десктопе скрываем мобильные дубли внутри меню */
+.mobile-menu-extras {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Прячем правый блок с кнопкой регистрации и телефоном в самой шапке */
+    .header > .info:last-child {
+        display: none;
+    }
+
+    /* Делаем шапку компактной: логотип и заголовок в одну линию */
+    .header {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding: 8px 14px;
+        gap: 12px;
+    }
+
+    .header img {
+        height: 65px;
+    }
+
+    .info {
+        text-align: left;
+    }
+
+    .info h1 {
+        font-size: 18px;
+        line-height: 1.2;
+    }
+
+    .info p {
+        font-size: 14px;
+    }
+
+    /* Уменьшаем отступ у баннера и якорей, так как шапка стала в 2 раза ниже */
+    .glavn {
+        margin-top: 155px;
+    }
+
+    #glav-href,
+    #catalog,
+    #master-class,
+    #reviews,
+    #map,
+    #contacts {
+        scroll-margin-top: 155px;
+    }
+
+    /* Оформляем блок с регистрацией и телефоном внутри раскрытого бургер-меню */
+    .mobile-menu-extras {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px 0 6px 0;
+        margin-top: 6px;
+        border-top: 1.5px solid rgba(36, 30, 28, 0.25);
+    }
+
+    .mobile-menu-extras .auth-btn {
+        background-color: #4a1717;
+        color: rgb(248, 231, 206) !important;
+        border-color: #4a1717;
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .mobile-phone {
+        font-size: 20px;
+        font-weight: 700;
+        color: #241e1c;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .header {
+        flex-direction: row;
+        padding: 6px 10px;
+        gap: 10px;
+    }
+
+    .header img {
+        height: 55px;
+    }
+
+    .info h1 {
+        font-size: 15px;
+    }
+
+    .info p {
+        font-size: 12px;
+    }
+
+    .glavn {
+        margin-top: 140px;
+    }
+
+    #glav-href,
+    #catalog,
+    #master-class,
+    #reviews,
+    #map,
+    #contacts {
+        scroll-margin-top: 140px;
+    }
+}

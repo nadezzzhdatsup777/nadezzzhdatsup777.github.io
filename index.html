@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+    <title>Лавка Художника</title>
+</head>
+<body>
+
+    <header> 
+
+    <input type="radio" name="auth-state" id="state-guest" class="hidden-trigger" checked>
+    <input type="radio" name="auth-state" id="state-modal" class="hidden-trigger">
+    <input type="radio" name="auth-state" id="state-user" class="hidden-trigger">
+
+<!-- Модальное окно Входа / Регистрации -->
+<div class="auth-modal-overlay">
+    <div class="modal-window">
+        <label for="state-guest" class="modal-close">&times;</label>
+
+        <input type="radio" name="auth-tab" id="tab-login" checked>
+        <input type="radio" name="auth-tab" id="tab-register">
+
+        <div class="auth-tabs">
+            <label for="tab-login" class="tab-label">Вход</label>
+            <label for="tab-register" class="tab-label">Регистрация</label>
+        </div>  
+
+        <!-- Форма Входа -->
+        <form class="auth-form form-login" onsubmit="document.getElementById('state-user').checked = true; return false;">
+            <h3>С возвращением!</h3>
+            <input type="text" placeholder="Ваш E-mail/Номер телефона" 
+            pattern="([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}|(\+7|7|8)[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2})"
+            title="Введите корректный E-mail или номер телефона" required>
+            <input type="password" placeholder="Пароль" required>
+            <button type="submit" class="btn-auth-submit">Войти</button>
+        </form>
+
+        <!-- Форма Регистрации -->
+        <form class="auth-form form-register" onsubmit="document.getElementById('state-user').checked = true; return false;">
+            <h3>Создать аккаунт</h3>
+            <input type="text" placeholder="Ваше имя" required pattern="[А-Яа-яЁё]+" title="Допускаются только буквы русского алфавита.">
+            <input type="email" placeholder="Ваш E-mail" required title="Введите корректный E-mail">
+            <input type="tel" placeholder="Телефон" required pattern="[0-9]+"
+            ondrop="return false;" onpaste="return false;" title="Разрешены только цифры.">
+            <input type="password" placeholder="Придумайте пароль" required>
+            <button type="submit" class="btn-auth-submit">Зарегистрироваться</button>
+        </form>
+    </div> 
+</div>
+
+        <div class="head">
+            <div class="header">
+                <img src="img/logoblack.jpg" alt="logo">
+                <div class="info">
+                    <h1>Всё для живописи, графики, дизайна и хобби</h1>
+                    <p>улица Красный Путь, д.8, Омск</p>
+                </div>
+                <div class="info right-info">
+                    <div class="header-actions">
+                        <!-- Кнопка для гостя: открывает окно -->
+                        <label for="state-modal" class="auth-btn btn-guest">Вход / Регистрация</label>
+                        
+                        <!-- Кнопка после входа: при клике выходит из аккаунта -->
+                        <label for="state-guest" class="auth-btn btn-user" title="Нажмите, чтобы выйти">✦ Ваш профиль (выйти)</label>
+                        
+                    </div>
+                    <p><a href="tel:+79136353040" class="contact-link">+7 (913) 635-30-40</a></p>
+                </div>
+            </div>
+
+            <nav class="navbar">
+
+                <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+                <label for="burger-toggle" class="burger-btn">&#9776; Меню</label>
+
+                <div class="nav-container">
+                    <a class="nav-link" href="#glav-href"><span>Главная</span></a>
+                    <a class="nav-link" href="#catalog"><span>Каталог товаров</span></a>
+                    <a class="nav-link" href="#zakaz-window"><span>Оформить заказ</span></a>
+                    <a class="nav-link" href="#master-class"><span>Мастер-классы</span></a>
+                    <a class="nav-link" href="#reviews"><span>Отзывы</span></a>
+                    <a class="nav-link" href="#map"><span>Мы на карте</span></a>
+                    <a class="nav-link" href="#contacts"><span>Контактная информация</span></a>
+                
+
+                <div class="mobile-menu-extras">
+                    <label for="state-modal" class="auth-btn btn-guest">Вход / Регистрация</label>
+                    <label for="state-guest" class="auth-btn btn-user">Ваш профиль (выйти)</label>
+                    <a href="tel:+79136353040" class="mobile-phone">+7 (913) 635-30-40</a>
+                </div>
+            </div>
+            </nav>
+        </div>
+
+        <div class="glavn">
+            <img src="img/kraski1.jpg" alt="kraski">
+            <p id="glav-href">Создай мир своими руками</p>
+        </div>    
+    </header>
+    
+    <div class="preim">
+        <h2>Почему именно мы?</h2>
+        <ul class="advantages-list">
+            <li>
+                <span class="adv-title">Профессиональные материалы</span> — краски, кисти, холсты и бумага от проверенных мировых и российских брендов для новичков и профи.
+            </li>
+
+            <li>
+                <span class="adv-title">Помощь в подборе материалов</span> — подскажем, какая бумага выдержит акварель, какие кисти взять для масла и соберём стартовый набор под ваш бюджет.
+            </li>
+
+            <li>
+                <span class="adv-title">Творческие мастер-классы в Омске</span> — уютные занятия по различным творческим направлениям под руководством опытных художников.
+            </li>
+
+            <li>
+                <span class="adv-title">Всё в одном месте</span> — мы объединили под одной крышей полки с товарами, дружескую помощь в выборе и вдохновляющую атмосферу совместного творчества.
+            </li>
+
+            <li>
+                <span class="adv-title">Удобное расположение в центре</span> — ждём вас в самом сердце города по адресу: улица Красный Путь, д. 8.
+            </li>
+        </ul>
+        </div>
+
+
+<!-- Каталог товаров -->
+
+<section class="catalog">
+    <h2>Каталог товаров</h2>
+
+    <!-- Подблок 1 -->
+    <div class="catalog-category" id="catalog">
+        <h3 class="category-title">Мольберты</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_1/molb_1.jpg" alt="molb_1">
+                </div>
+                <h4>Мольберт FE- 94.135A тренога с чехлом, алюминий</h4>
+                <p class="product-short">Максимальная высота холста: 135 см.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Мольберт тренога изготовлен из усиленных телескопических трубок со специальным покрытием.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">4 300 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_1/molb_2.jpg" alt="molb_2">
+                </div>
+                <h4>Мольберт "СТУДИЯ" SE-14 бук Pinax</h4>
+                <p class="product-short">Максимальная высота холста: 196 см.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Многофункциональный портативный мольберт для студийной работы. В сложенном виде занимает мало места в помещении.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">18 670 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_1/molb_3.jpg" alt="Грунт Левкас Таир 250 мл">
+                </div>
+                <h4>Мольберт "СТУДИЯ" SE-01AR "красное дерево"</h4>
+                <p class="product-short">Максимальная высота холста: 107 см.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Студийный мольберт с ящиками для красок, кистей и других художественных принадлежностей. Компактное основание 48х48 см.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">8 500 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 2 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Холсты</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_2/holst_1.jpg" alt="holst_1">
+                </div>
+                <h4>Холст на подрамнике прозрачный акриловый грунт, "Ладога"</h4>
+                <p class="product-short">Размер 20х30, 280г/м. мелкое зерно</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc"> Холсты выполнены из льна и хлопка (55% и 45%) и покрыты тремя слоями прозрачного акрилового грунта.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">344 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_2/holst_2.jpg" alt="holst_2">
+                </div>
+                <h4>Холст на подрамнике живописный</h4>
+                <p class="product-short">Размер 24х30</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Грунтованный холст на подрамнике, используются для работ в разных техниках масляными, акриловыми и другими красками. Подходят для художников всех уровней.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">735 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_2/holst_3.jpg" alt="holst_3">
+                </div>
+                <h4>Холст Акварельный на картоне</h4>
+                <p class="product-short">Размер 30х40</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Предназначен для работы с акварелью, гуашью, темперой, тушью, жидким акрилом, акварельными карандашами и маркерами, а также традиционными акриловыми красками различной вязкости</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">235 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 3 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Гипсовые фигуры</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_3/head_1.jpg" alt="Кисть Pinax Creative пони круглая №10">
+                </div>
+                <h4>Обрубовка по Асаро, гип</h4>
+                <p class="product-short">Артикул 551010</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Гипсовая фигура Обрубовка головы по Асаро 17*23*33.5</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 838 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_3/head_2.jpg" alt="head_2">
+                </div>
+                <h4>Бюст Аполлон (малый), гипс 18,5х13х27 см.</h4>
+                <p class="product-short">Артикул 10-202</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Гипсовый бюст «Аполлон Бельведерский» для академического рисунка и скульптуры.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">265 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_3/head_3.jpg" alt="head_3">
+                </div>
+                <h4>Торс танцующая менада. Вакханка гипс</h4>
+                <p class="product-short">Артикул 90-904</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Вакханка гипс 21.5х21.5х52 см </p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">2 000 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 4 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Творческие наборы</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_4/nabor_1.jpg" alt="nabor_1">
+                </div>
+                <h4>Творческий набор «Сова»</h4>
+                <p class="product-short">Артикул 34581</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">В наборе есть всё необходимое для работы: заботливо подобранные по форме и размеру спилы, покрытые экологически чистым лаком, безопасный клей «Титан» без резкого запаха и инструкция с картинками.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 100 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_4/nabor_2.jpg" alt="nabor_2">
+                </div>
+                <h4>Мыло-пирожное Josephin «Мороженое»</h4>
+                <p class="product-short">Артикул 149469</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">В наборе есть все необходимое для создания мыла: мыльная основа, красители, формочки для отливки мыла и подробная инструкция с иллюстрациями.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">580 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_4/nabor_3.jpg" alt="nabor_3">
+                </div>
+                <h4>Декупаж часов «Певчие птички». </h4>
+                <p class="product-short">Артикул 149800</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">С помощью данного набора Вы сможете самостоятельно сделать красивые настенные часы. В состав набора входит всё необходимое, чтобы Вы могли создать маленький шедевр.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 990 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 5 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Наборы кистей</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_5/kisti_1.jpg" alt="kisti_1">
+                </div>
+                <h4>Набор кистей "Creative" синтетика бордовая 5 шт. </h4>
+                <p class="product-short">Короткая ручка КРУГЛЫЕ</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Синтетика, изначально разработанная для акрила/масла, отлично работает и с акварелью.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">470 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_5/kisti_2.jpg" alt="kisti_2">
+                </div>
+                <h4>Набор кистей щетина 5 шт</h4>
+                <p class="product-short">Натуральная упругая щетина</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Набор для уверенной работы густыми масляными, акриловыми и темперными красками.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">690 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_5/kisti_3.jpg" alt="kisti_3">
+                </div>
+                <h4>Набор кистей "Creative" белая синтетика</h4>
+                <p class="product-short"> White Taklon 5шт.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Кисти представлены на короткой лакированной деревянной ручке, изготовленной из березы, алюминиевая бесшовная втулка окрашена в черный цвет.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">745 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 6 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Наборы маркеров, линеров</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_6/mark_1.jpg" alt="mark_1">
+                </div>
+                <h4>Набор линеров 4 шт. чёрные Гамма "Студия"</h4>
+                <p class="product-short">0,3/0,5/0,8/1,0 мм.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Линеры «ГАММА» серии «Студия» — это профессиональные художественные линеры, имеют водостойкие архивные чернила с высоким уровнем светостойкости.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">770 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_6/mark_2.jpg" alt="mark_2">
+                </div>
+                <h4>Маркеры акриловые 12 цв. BRAUBERG ART CLASSIC</h4>
+                <p class="product-short">Наконечник 2 мм.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Набор акриловых маркеров BRAUBERG ART CLASSIC – это универсальный инструмент для письма, рисования и декорирования. Предназначены для использования на плотной бумаге, холсте, дереве, керамике, камне, стекле, коже.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 040 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_6/mark_3.jpg" alt="mark_3">
+                </div>
+                <h4>Набор спиртовых маркеров "Сонет"</h4>
+                <p class="product-short">TWIN Brush "Старт" 24цв.</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Спиртовые маркеры Сонет Twin Brush от предназначены для всех видов скетчинга, а также сложных иллюстраций, комиксов и других творческих направлений.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">2 622 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подблок 7 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Бумага</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_7/paper_1.jpg" alt="paper_1">
+                </div>
+                <h4>Скетчбук 24л. Хлопок 300г/м. 160*240мм.</h4>
+                <p class="product-short">Cреднее зерно, BAOHONG</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Cкетчбук для акварели состоит из 24 листов среднезернистой бумаги, выполненной из 100% хлопка.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">3 340 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_7/paper_2.png" alt="paper_2">
+                </div>
+                <h4>Планшет д/пастели"Бабочка"</h4>
+                <p class="product-short">А3 20л. 4цвета</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Планшет предназначен для работы пастелью. Внутренний блок изготовлен из плотной, тонированной в массе бумаги 4-х цветов.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 350 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_7/paper_3.jpg" alt="paper_3">
+                </div>
+                <h4>Папка д/черчения А2</h4>
+                <p class="product-short">24 л. 200г/м. "Ладога"</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Чертежная бумага марки А (известная как "Гознаковский ватман") используется для чертежно-графических работ карандашом, тушью и акварельными красками.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">840 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+     <!-- Подблок 8 -->
+    <div class="catalog-category">
+        <h3 class="category-title">Краски</h3>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_8/kraska_1.jpg" alt="kraska_1">
+                </div>
+                <h4>Набор гуаши 12 цв.х40 мл. (банка) Pinax PAG4012-02</h4>
+                <p class="product-short">Артикул: 131357</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Художественная гуашь Pinax обладает яркостью и высокой пигментацией, что позволяет создавать глубокие и насыщенные оттенки. Благодаря своей кроющей способности эти краски создают новый уровень выразительности, позволяя создавать глубокие и насыщенные оттенки.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 500 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_8/kraska_2.jpg" alt="kraska_2">
+                </div>
+                <h4>Набор акриловых красок 40 цв.х20 мл. + белила 200 мл. Малевичъ</h4>
+                <p class="product-short">Артикул: 4195226</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Акрил «Малевичъ» изготовлен из высококачественных натуральных пигментов с применением современных связующих веществ, благодаря чему он имеет яркие, насыщенные цвета имеют с высокой степенью светостойкости.</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">3 770 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/catalog/block_8/kraska_3.jpg" alt="kraska_3">
+                </div>
+                <h4>Акварель набор "Белые ночи" 12 цв.х2,5мл</h4>
+                <p class="product-short">Артикул: 19412757</p>
+                <details class="product-details">
+                    <summary class="btn-more">Подробнее</summary>
+                    <div class="details-content">
+                        <p class="product-desc">Набор акварели «Метаморфозы» — это коллекция из 12 оттенков трёхчастной гранулирующей акварели, разделённая на три серии: лёгкую «Мечту», природную «Туманность» с мягкими переходами и глубокую контрастную «Мистерию».</p>
+                        <div class="product-status">✦ В наличии</div>
+                        <div class="product-price">1 956 руб.</div>
+                        <a href="#zakaz-window" class="btn-buy">Оформить заказ</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно быстрого заказа -->
+<div class="order-modal-overlay" id="zakaz-window">
+    <div class="cart-window">
+       <a href="#" class="modal-close">&times;</a>
+
+        <!-- Чекбокс переключения на экран «Заказ принят» -->
+        <input type="checkbox" id="order-done" class="hidden-trigger">
+
+        <!-- Экран 1: Форма заявки -->
+        <div class="cart-step-1">
+            <h3 class="cart-title">Оформление заказа</h3>
+            <p class="order-subtitle">
+                Оставьте ваши контакты и укажите нужную позицию. Мы проверим наличие и свяжемся с вами.
+            </p>
+
+            <!-- Оборачиваем в form для работы HTML5-валидации -->
+            <form class="order-form" onsubmit="document.getElementById('order-done').checked = true; return false;">
+                
+                <div class="form-group">
+                    <label for="order-name"><span class="must">*</span>Введите ваше имя</label>
+                    <input type="text" id="order-name" name="order_name" placeholder="Например, Иван" required 
+                    pattern="[А-Яа-яЁё]+" title="Допускаются только буквы русского алфавита.">
+                </div>
+
+                <div class="form-group">
+                    <label for="order-phone"><span class="must">*</span>Введите номер телефона для связи</label>
+                    <input type="tel" id="order-phone" name="order_phone" placeholder="8 999 000 00 00" required 
+                    pattern="[0-9]+" ondrop="return false;" onpaste="return false;" title="Разрешены только цифры.">
+                </div>
+
+                <div class="form-group">
+                    <label for="order-product"><span class="must">*</span>Выберите товар из каталога</label>
+                    <select id="order-product" name="order_product" class="order-select" required>
+                        <option value="" disabled selected>Выберите товар из каталога...</option>
+
+                        <optgroup label="Мольберты">
+                            <option>Мольберт FE-94.135A тренога с чехлом — 4 300 руб.</option>
+                            <option>Мольберт «СТУДИЯ» SE-14 бук Pinax — 18 670 руб.</option>
+                            <option>Мольберт «СТУДИЯ» SE-01AR «красное дерево» — 8 500 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Холсты">
+                            <option>Холст на подрамнике прозрачный грунт «Ладога» (20×30) — 344 руб.</option>
+                            <option>Холст на подрамнике живописный (24×30) — 735 руб.</option>
+                            <option>Холст Акварельный на картоне (30×40) — 235 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Гипсовые фигуры">
+                            <option>Обрубовка по Асаро, гипс — 1 838 руб.</option>
+                            <option>Бюст Аполлон (малый), гипс — 265 руб.</option>
+                            <option>Торс танцующая менада. Вакханка, гипс — 2 000 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Творческие наборы">
+                            <option>Творческий набор «Сова» — 1 100 руб.</option>
+                            <option>Мыло-пирожное Josephin «Мороженое» — 580 руб.</option>
+                            <option>Декупаж часов «Певчие птички» — 1 990 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Наборы кистей">
+                            <option>Набор кистей «Creative» синтетика бордовая, 5 шт. — 470 руб.</option>
+                            <option>Набор кистей щетина, 5 шт. — 690 руб.</option>
+                            <option>Набор кистей «Creative» белая синтетика, 5 шт. — 745 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Наборы маркеров, линеров">
+                            <option>Набор линеров 4 шт. чёрные Гамма «Студия» — 770 руб.</option>
+                            <option>Маркеры акриловые 12 цв. BRAUBERG ART CLASSIC — 1 040 руб.</option>
+                            <option>Набор спиртовых маркеров «Сонет» 24 цв. — 2 622 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Бумага">
+                            <option>Скетчбук 24л. Хлопок 300г/м BAOHONG — 3 340 руб.</option>
+                            <option>Планшет д/пастели «Бабочка» А3 20л. — 1 350 руб.</option>
+                            <option>Папка д/черчения А2 24л. «Ладога» — 840 руб.</option>
+                        </optgroup>
+
+                        <optgroup label="Краски">
+                            <option>Набор гуаши 12 цв.х40 мл. (банка) Pinax — 1 500 руб.</option>
+                            <option>Набор акриловых красок 40 цв.х20 мл. + белила 200 мл. Малевичъ — 3 770 руб.</option>
+                            <option>Акварель набор "Белые ночи" 12 цв.х2,5мл — 1 956 руб.</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span class="must">*</span>Я даю согласие на обработку персональных данных
+                    </label>
+                </div>
+
+                <div class="must">
+                    <p>* - обязательно к заполнению</p>
+                </div>
+
+                <button type="submit" class="btn-order-submit">Отправить заказ</button>
+            </form>
+        </div>
+
+        <!-- Экран 2: Успешная отправка -->
+        <div class="cart-step-2">
+            <div class="thanks-icon">✓</div>
+            <h3 class="cart-title">Заказ принят!</h3>
+            <p class="thanks-text">
+                Спасибо за обращение в «Лавку Художника»! Мы скоро свяжемся с вами по телефону и сообщим, когда можно будет подъехать в магазин по адресу <b>ул. Красный Путь, д. 8</b>, оплатить и забрать ваш заказ.
+            </p>
+            <a href="#" class="btn-order-submit">Отлично</a>
+        </div>
+    </div>
+</div>
+
+
+   <section class="master-class" id="master-class">
+    <div class="mc-header">
+        <h2>Новый год совсем близко, а значит, уже пора создавать праздничное настроение!</h2>
+        <p>В декабре мы запускаем серию новогодних мастер-классов — будем творить волшебство своими руками… Хотим, чтобы каждый смог сделать что-то особенное для себя или в подарок близким.</p>
+    </div>
+
+    <div class="mc-grid">
+
+        <!-- Карточка 1: Ватная ёлочная игрушка -->
+        <div class="mc-card">
+            <h4>Ватная ёлочная игрушка</h4>
+            <div class="mc-slider">
+                <div class="mc-slider-box">
+                    <div class="mc-page" id="mc1-1">
+                        <img src="img/master-class/vata/toy1.png" alt="Ватная игрушка 1">
+                        <div class="slider-arrows">
+                            <a href="#mc1-3">❮</a>
+                            <a href="#mc1-2">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc1-2">
+                        <img src="img/master-class/vata/toy2.png" alt="Ватная игрушка 2">
+                        <div class="slider-arrows">
+                            <a href="#mc1-1">❮</a>
+                            <a href="#mc1-3">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc1-3">
+                        <img src="img/master-class/vata/toy3.png" alt="Ватная игрушка 3">
+                        <div class="slider-arrows">
+                            <a href="#mc1-2">❮</a>
+                            <a href="#mc1-1">❯</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mc-footer">
+                <span class="mc-price">1 500 руб.</span>
+                <a href="#zapis" class="btn-enroll">Записаться</a>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Новогодний шар -->
+        <div class="mc-card">
+            <h4>Новогодний шар</h4>
+            <div class="mc-slider">
+                <div class="mc-slider-box">
+                    <div class="mc-page" id="mc2-1">
+                        <img src="img/master-class/shar/sh1.png" alt="Новогодний шар 1">
+                        <div class="slider-arrows">
+                            <a href="#mc2-3">❮</a>
+                            <a href="#mc2-2">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc2-2">
+                        <img src="img/master-class/shar/sh2.png" alt="Новогодний шар 2">
+                        <div class="slider-arrows">
+                            <a href="#mc2-1">❮</a>
+                            <a href="#mc2-3">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc2-3">
+                        <img src="img/master-class/shar/sh3.png" alt="Новогодний шар 3">
+                        <div class="slider-arrows">
+                            <a href="#mc2-2">❮</a>
+                            <a href="#mc2-1">❯</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mc-footer">
+                <span class="mc-price">1 200 руб.</span>
+                <a href="#zapis" class="btn-enroll">Записаться</a>
+            </div>
+        </div>
+
+        <!-- Карточка 3: Подсвечник «Новогодний фонарь» -->
+        <div class="mc-card">
+            <h4>Подсвечник «Новогодний фонарь»</h4>
+            <div class="mc-slider">
+                <div class="mc-slider-box">
+                    <div class="mc-page" id="mc3-1">
+                        <img src="img/master-class/svech/sv1.png" alt="Подсвечник 1">
+                        <div class="slider-arrows">
+                            <a href="#mc3-3">❮</a>
+                            <a href="#mc3-2">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc3-2">
+                        <img src="img/master-class/svech/sv2.png" alt="Подсвечник 2">
+                        <div class="slider-arrows">
+                            <a href="#mc3-1">❮</a>
+                            <a href="#mc3-3">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc3-3">
+                        <img src="img/master-class/svech/sv3.png" alt="Подсвечник 3">
+                        <div class="slider-arrows">
+                            <a href="#mc3-2">❮</a>
+                            <a href="#mc3-1">❯</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mc-footer">
+                <span class="mc-price">1 800 руб.</span>
+                <a href="#zapis" class="btn-enroll">Записаться</a>
+            </div>
+        </div>
+
+        <!-- Карточка 4: Плетёная ёлочная игрушка -->
+        <div class="mc-card">
+            <h4>Плетёная ёлочная игрушка</h4>
+            <div class="mc-slider">
+                <div class="mc-slider-box">
+                    <div class="mc-page" id="mc4-1">
+                        <img src="img/master-class/plet/one.png" alt="Плетёная игрушка 1">
+                        <div class="slider-arrows">
+                            <a href="#mc4-3">❮</a>
+                            <a href="#mc4-2">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc4-2">
+                        <img src="img/master-class/plet/two.png" alt="Плетёная игрушка 2">
+                        <div class="slider-arrows">
+                            <a href="#mc4-1">❮</a>
+                            <a href="#mc4-3">❯</a>
+                        </div>
+                    </div>
+                    <div class="mc-page" id="mc4-3">
+                        <img src="img/master-class/plet/three.png" alt="Плетёная игрушка 3">
+                        <div class="slider-arrows">
+                            <a href="#mc4-2">❮</a>
+                            <a href="#mc4-1">❯</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mc-footer">
+                <span class="mc-price">1 400 руб.</span>
+                <a href="#zapis" class="btn-enroll">Записаться</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Форма для записи на мастер-класс -->
+
+    <div class="modal-overlay" id="zapis">
+
+      <input type="checkbox" id="thanks-trigger" style="display: none;">
+
+      <div class="booking-modal-box form-box">
+        <a href="#" class="modal-close-btn">&times;</a>
+        <h3 class="booking-title">Онлайн-запись на мастер-класс</h3>
+
+        <form class="pure-form" onsubmit="document.getElementById('thanks-trigger').checked = true; return false;">
+          <div class="form-group">
+            <label>*Введите ваше имя</label>
+            <input type="text" placeholder="Например, Иван" required 
+            pattern="[А-Яа-яЁё]+" title="Допускаются только буквы русского алфавита.">
+          </div>
+          <div class="form-group">
+            <label>*Введите номер телефона для связи</label>
+            <input type="tel"  placeholder= "8 999 000 00 00" required pattern="[0-9]+"
+            ondrop="return false;" onpaste="return false;" title="Разрешены только цифры.">
+          </div>
+          <div class="form-group">
+                <label for="mc-select"><span class="must">*</span>Выберите мастер-класс</label>
+                <select id="mc-select" name="master_class" class="mc-select" required>
+                    <option value="" disabled selected>Выберите мастер-класс из списка...</option>
+                    <option value="vata">Ватная ёлочная игрушка — 1 500 руб.</option>
+                    <option value="shar">Новогодний шар — 1 200 руб.</option>
+                    <option value="svech">Подсвечник «Новогодний фонарь» — 1 800 руб.</option>
+                    <option value="plet">Плетёная ёлочная игрушка — 1 400 руб.</option>
+                </select>
+            </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" required>
+              *Я даю согласие на обработку персональных данных и принимаю Политику конфиденциальности
+            </label>
+          </div>
+          
+
+          <div class="must">
+            <p>* - обязательно к заполнению</p>
+          </div>
+
+          <button type="submit" class="btn-submit">Отправить заявку</button>
+        </form>
+      </div>
+
+      <div class="booking-modal-box thanks-box">
+        <a href="#" class="modal-close-btn">&times;</a>
+        <div class="thanks-icon">&#10004;</div>
+        <h3 class="booking-title">Успешно отправлено!</h3>
+        <p class="thanks-text">Поздравляем, вы в списке участников! Мы скоро свяжемся с вами 
+            для подтверждения записи и будем ждать в гости за новогодним настроением!</p>
+        <a href="#" class="btn-close-ok">Отлично</a>
+      </div>
+
+    </div>
+
+
+    <section class="reviews-section" id="reviews">
+    <h2 class="reviews-title">Отзывы наших покупателей</h2>
+
+    <div class="reviews-slider-container">
+        <div class="reviews-slider-box">
+
+            <!-- Отзыв 1 -->
+            <div class="review-page" id="rev-1">
+                <div class="review-card">
+                    <div class="review-top">
+                        <img src="img/ava/otz_1.jpg" alt="otz_1" class="review-avatar">
+                        <div class="review-meta">
+                            <strong class="review-author">Марина Соколова</strong>
+                            <span class="review-date">18 ноября 2026</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        Заказывала набор акварели «Белые ночи» и хлопковую бумагу. Всё пришло идеально упакованным — ни один уголок склейки не помялся! Краски свежие, пигмент очень насыщенный. Обязательно загляну за новыми кистями.
+                    </p>
+                </div>
+
+                <div class="slider-arrows">
+                    <a href="#rev-3">❮</a>
+                    <a href="#rev-2">❯</a>
+                </div>
+            </div>
+
+            <!-- Отзыв 2 -->
+            <div class="review-page" id="rev-2">
+                <div class="review-card">
+                    <div class="review-top">
+                        <img src="img/ava/otz_2.jpg" alt="otz_2" class="review-avatar">
+                        <div class="review-meta">
+                            <strong class="review-author">Алексей Громов</strong>
+                            <span class="review-date">29 ноября 2026</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        Долго искал хороший настольный мольберт-хлопушку и масляные краски по адекватной цене. Консультант помог подобрать нужные разбавители и грунтованные холсты. Сервис на высоте, видно, что в лавке работают люди, которые сами рисуют.
+                    </p>
+                </div>
+
+                <div class="slider-arrows">
+                    <a href="#rev-1">❮</a>
+                    <a href="#rev-3">❯</a>
+                </div>
+            </div>
+
+            <!-- Отзыв 3 -->
+            <div class="review-page" id="rev-3">
+                <div class="review-card">
+                    <div class="review-top">
+                        <img src="img/ava/otz_3.jpg" alt="otz_3" class="review-avatar">
+                        <div class="review-meta">
+                            <strong class="review-author">София Белова</strong>
+                            <span class="review-date">6 декабря 2026</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        Брала пастельные карандаши и скетчбук в подарок подруге-иллюстратору. Грифели доехали целыми, положили очень приятную открытку-бонус к заказу. Подруга в полном восторге, спасибо за такую душевную атмосферу!
+                    </p>
+                </div>
+
+                <div class="slider-arrows">
+                    <a href="#rev-2">❮</a>
+                    <a href="#rev-1">❯</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Полоски навигации снизу -->
+        <div class="slider-nav">
+            <a href="#rev-1"></a>
+            <a href="#rev-2"></a>
+            <a href="#rev-3"></a>
+        </div>
+    </div>
+</section>
+
+<section class="map-section" id="map">
+    
+    <h2>Мы на карте</h2>        
+           
+    <div class="map-box">
+        <p class="map-address">Ждём вас в гости в самом центре города:<br><strong>г. Омск, улица Красный Путь, д. 8</strong></p>
+        <p class="time-work">Часы работы: Пн — Сб: 10:00-19:00, Вс: 10:00-17:00</p>
+
+        <div class="map-wrapper">
+            <iframe src="https://yandex.com.tr/map-widget/v1/?ll=73.361550%2C54.993069&mode=search&oid=1128848210&ol=biz&z=14.37" 
+            width="560" height="400" frameborder="1" allowfullscreen="true"></iframe>          
+        </div>
+
+        <ul class="map-directions">
+            <li><strong>На общественном транспорте:</strong> до остановки «Кинотеатр им. Маяковского» или «Библиотека им. Пушкина», далее 3–4 минуты пешком вдоль улицы Красный Путь.</li>
+            <li><strong>На автомобиле:</strong> удобный заезд с улицы Красный Путь или со стороны улицы Интернациональной, рядом есть парковочные карманы.</li>
+            <li><strong>Вход в лавку:</strong> со стороны улицы Красный Путь, ориентир — наша вывеска «Лавка Художника» на первом этаже.</li>
+        </ul>
+    </div>
+</section>
+
+<footer class="site-footer" id="contacts">
+    <div class="footer-container">
+        <!-- Контакты -->
+        <div class="footer-col">
+            <h3>Контактная информация</h3>
+            <p><strong>Телефон:</strong> <a href="tel:+79136353040" class="footer-link">+7 (913) 635-30-40</a></p>
+            <p><strong>Почта:</strong> <a href="mailto:lavka.hudozhnika@mail.ru" class="footer-link">lavka.hudozhnika@mail.ru</a></p>
+            <p><strong>Наше сообщество: </strong> <a href="https://vk.ru/lavkaomsk55" class="footer-link">ВКонтакте</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 «Лавка Художника» — г. Омск. Все права защищены.</p>
+    </div>
+</footer>
+
+
+</body>
+</html>
